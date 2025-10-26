@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dale — Frontend Developer</title>
+<meta name="description" content="Frontend developer portfolio — responsive, accessible, and modern.">
+
+<style>
+:root {
+  --bg:#001f3f;
+  --panel:#012a3e;
+  --text:#a0d8ef;
+  --accent:#00ffff;
+  --glass:rgba(0,255,255,0.05);
+  --shadow:0 8px 20px rgba(0,255,255,0.2);
+  --radius:12px;
+  --transition:all 0.3s ease;
+}
+body {
+  margin:0;font-family:Inter,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;
+  transition: var(--transition);
+}
+a {color:var(--accent);text-decoration:none;transition:var(--transition);}
+a:hover {color:#00bbff;}
+header {
+  padding:1rem;background:var(--panel);display:flex;justify-content:center;align-items:center;position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 10px rgba(0,0,0,0.5);
+  backdrop-filter: blur(5px);
+}
+header h1 {margin:0;font-size:1.8rem;color:var(--accent);animation:fadeInDown 1s ease;}
+
+.container {display:flex;max-width:1200px;margin:2rem auto;padding:2rem;gap:2rem;}
+.left {flex:1;display:flex;flex-direction:column;align-items:center;gap:1rem;animation:fadeInLeft 1s ease;}
+.left img {width:180px;border-radius:var(--radius);transition:transform 0.3s;box-shadow: 1px 1px 20px #00ffff;}
+.left img:hover {transform:scale(1.05) rotate(2deg);}
+.left h2,h3 {margin:0;text-align:center;}
+.socials {display:flex;gap:0.5rem;}
+.socials a {transition: transform 0.3s;}
+.socials a:hover {transform: scale(1.2);color:#00bbff;}
+
+.right {flex:3;display:flex;flex-direction:column;gap:2rem;}
+
+.section {
+  background:var(--panel);padding:1.5rem;border-radius:var(--radius);
+  box-shadow:var(--shadow);opacity:0;transform:translateY(20px);
+  animation:fadeInUp 1s forwards;
+}
+.section:nth-child(odd){animation-delay:0.2s;}
+.section:nth-child(even){animation-delay:0.4s;}
+
+.skills-grid,.projects-grid {display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));}
+.skill,.project {background:var(--glass);padding:1rem;border-radius:var(--radius);transition:transform 0.3s,box-shadow 0.3s;}
+.skill:hover,.project:hover {transform:translateY(-6px);box-shadow:0 12px 24px rgba(0,255,255,0.4);}
+.project img {width:100%;border-radius:var(--radius);height:150px;object-fit:cover;transition:transform 0.3s;}
+.project img:hover {transform:scale(1.05);}
+footer {text-align:center;padding:1rem;color:var(--text);margin-top:2rem;}
+
+canvas#bgCanvas {position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;}
+
+/* Animations */
+@keyframes fadeInUp {to{opacity:1;transform:translateY(0);}}
+@keyframes fadeInLeft {from{opacity:0;transform:translateX(-30px);}to{opacity:1;transform:translateX(0);}}
+@keyframes fadeInDown {from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}
+
+@media(max-width:900px){.container{flex-direction:column;}.left,.right{width:100%;}}
+</style>
+</head>
+
+<body>
+<canvas id="bgCanvas"></canvas>
+<header>
+  <h1>☮ Dale ☮</h1>
+</header>
+
+<div class="container">
+  <div class="left">
+    <img id="profileImg" src="" alt="Profile photo">
+    <h2 id="profileName"></h2>
+    <h3 id="profileRole"></h3>
+    <div class="socials" id="socials"></div>
+  </div>
+  <div class="right">
+    <div class="section" id="hero">
+      <h2>Hello 👋</h2>
+      <p id="heroLead"></p>
+    </div>
+
+    <div class="section" id="about">
+      <h2>About Me</h2>
+      <p></p>
+    </div>
+
+    <div class="section" id="skills">
+      <h2>Skills</h2>
+      <div class="skills-grid"></div>
+    </div>
+
+    <div class="section" id="projects">
+      <h2>Projects</h2>
+      <div class="projects-grid"></div>
+    </div>
+
+    <div class="section" id="contact">
+      <h2>Contact</h2>
+      <p></p>
+    </div>
+  </div>
+</div>
+
+<footer>© <span id="year"></span> Dale — Frontend Developer</footer>
+
+<script>
+async function loadData(){
+  const res = await fetch("data.json");
+  const data = await res.json();
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+  document.getElementById("profileImg").src = data.profileImage;
+  document.getElementById("profileName").textContent = data.name;
+  document.getElementById("profileRole").textContent = data.role;
+  document.getElementById("heroLead").textContent = "A frontend developer crafting responsive web experiences.";
+
+  document.querySelector("#about p").textContent = data.about;
+  document.querySelector(".skills-grid").innerHTML = data.skills.map(s=>`<div class="skill"><h4>${s.title}</h4><p>${s.desc}</p></div>`).join("");
+  document.querySelector(".projects-grid").innerHTML = data.projects.map(p=>`<div class="project"><img src="${p.img}" alt="${p.title}"><h4>${p.title}</h4><p>${p.desc}</p></div>`).join("");
+  document.querySelector("#contact p").innerHTML = Object.entries(data.contact).map(([k,v])=>`<a href="${v}" target="_blank">${k}</a>`).join("<br>");
+  document.getElementById("socials").innerHTML = Object.entries(data.socials).map(([k,v])=>`<a href="${v}" target="_blank">${k}</a>`).join(" ");
+}
+loadData();
+
+// Deep ocean particles
+const canvas = document.getElementById('bgCanvas');
+const ctx = canvas.getContext('2d');
+let w,h,particles=[];
+
+function resize(){
+  w=canvas.width=window.innerWidth;
+  h=canvas.height=window.innerHeight;
+  particles = Array.from({length: Math.floor(w*h/6000)}, () => ({
+    x: Math.random()*w,
+    y: Math.random()*h,
+    vx: (Math.random()-0.5)*0.2,
+    vy: (Math.random()-0.5)*0.2,
+    r: Math.random()*2+0.5,
+    a: Math.random()*0.5+0.1
+  }));
+}
+window.addEventListener('resize', resize);
+resize();
+
+function animate(){
+  ctx.clearRect(0,0,w,h);
+  particles.forEach(p=>{
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<0||p.x>w)p.vx*=-1;
+    if(p.y<0||p.y>h)p.vy*=-1;
+    ctx.beginPath();
+    ctx.fillStyle = `rgba(0,150,255,${p.a})`;
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fill();
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>

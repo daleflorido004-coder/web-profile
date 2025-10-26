@@ -1,0 +1,28 @@
+{
+  "name": "Dale",
+  "role": "Frontend Developer • UI Designer",
+  "location": "Camalaniugan, PH",
+  "status": "Open to work",
+  "profileImage": "dale.jpg",
+  "socials": {
+    "GitHub": "#",
+    "LinkedIn": "#",
+    "Twitter": "#"
+  },
+  "about": "I’m a frontend developer passionate about modern web technologies, accessibility, and performance. My focus is on delivering delightful user experiences while maintaining clean and maintainable code.",
+  "skills": [
+    { "title": "HTML", "desc": "Semantic, accessible markup." },
+    { "title": "CSS", "desc": "Responsive layout, animations." },
+    { "title": "JavaScript", "desc": "Modern ES, DOM, API integration." },
+    { "title": "React", "desc": "Hooks, state management, SPA." }
+  ],
+  "projects": [
+    { "title": "Portfolio Website", "desc": "Responsive portfolio built with HTML, CSS, JS.", "img": "https://picsum.photos/400/200?1", "stack": "HTML • CSS • JS", "demo": "#", "code": "#" },
+    { "title": "Todo App", "desc": "Offline-capable todo app using localStorage.", "img": "https://picsum.photos/400/200?2", "stack": "HTML • JS", "demo": "#", "code": "#" },
+    { "title": "E-commerce UI", "desc": "Product grid with dynamic cart interactions.", "img": "https://picsum.photos/400/200?3", "stack": "React • CSS", "demo": "#", "code": "#" }
+  ],
+  "contact": {
+    "Phone: 09536584514": "09536584514",
+    "Facebook: Dale Jarret Florido": "https://www.facebook.com/dalejarrett.florido"
+  }
+}
